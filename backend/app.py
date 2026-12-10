@@ -462,4 +462,6 @@ def export_data(table_name):
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
-    app.run(debug=True, host='0.0.0.0', port=8000)
+    debug = os.environ.get('FLASK_DEBUG') == '1'
+    host = os.environ.get('HOST', '127.0.0.1')
+    app.run(debug=debug, host=host, port=8000)
